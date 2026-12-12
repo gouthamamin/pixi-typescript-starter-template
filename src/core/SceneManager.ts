@@ -26,6 +26,8 @@ class SceneManager {
     this.currentScene = scene;
     this.app.stage.addChild(scene);
     await scene.initialize();
+
+    if (this.currentScene !== scene) return;
     await SceneTransition.fadeIn(scene);
   }
 
