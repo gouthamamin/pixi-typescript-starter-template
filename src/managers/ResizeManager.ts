@@ -4,6 +4,7 @@ import SceneManager from "../core/SceneManager";
 
 export class ResizeManager {
   private static app: Application;
+  private static _scale: number = 1;
 
   public static init(app: Application): void {
     this.app = app;
@@ -17,12 +18,16 @@ export class ResizeManager {
 
     this.app.renderer.resize(windowW, windowH);
 
-    const scale = Math.min(windowW / GAME_CONFIG.width, windowH / GAME_CONFIG.height);
-    this.app.stage.scale.set(scale);
-    this.app.stage.x = (windowW - GAME_CONFIG.width * scale) / 2;
-    this.app.stage.y = (windowH - GAME_CONFIG.height * scale) / 2;
+    this._scale = Math.min(windowW / GAME_CONFIG.width, windowH / GAME_CONFIG.height);
+    this.app.stage.scale.set(this._scale);
+    this.app.stage.x = (windowW - GAME_CONFIG.width * this._scale) / 2;
+    this.app.stage.y = (windowH - GAME_CONFIG.height * this._scale) / 2;
 
     SceneManager.resize();
+  }
+
+  public static get scale(): number {
+    return this._scale;
   }
 
   public static get width(): number {
