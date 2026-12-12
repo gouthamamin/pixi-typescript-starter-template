@@ -15,6 +15,8 @@ class Application {
     await this.app.init({
       background: GAME_CONFIG.background,
       antialias: GAME_CONFIG.antialias,
+      resolution: window.devicePixelRatio || 1,
+      autoDensity: true,
     });
 
     // Append the application canvas to the document body
