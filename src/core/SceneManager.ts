@@ -16,7 +16,7 @@ class SceneManager {
 
   public static async changeScene(scene: BaseScene): Promise<void> {
     if (this.currentScene) {
-      await SceneTransition.fadeOut(this.currentScene);
+      await SceneTransition.zoomFadeOut(this.currentScene);
       this.currentScene.destroyScene();
       this.app.stage.removeChild(this.currentScene);
       this.currentScene.destroy({ children: true });
@@ -28,7 +28,7 @@ class SceneManager {
     await scene.initialize();
 
     if (this.currentScene !== scene) return;
-    await SceneTransition.fadeIn(scene);
+    await SceneTransition.zoomFadeIn(scene);
   }
 
   public static getCurrentScene(): BaseScene | null {
